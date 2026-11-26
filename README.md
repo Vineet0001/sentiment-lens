@@ -1,6 +1,6 @@
 # Sentiment Lens 📊
 
-An interactive Natural Language Processing (NLP) web dashboard that evaluates public opinion, brand perception, and social sentiment from live X (formerly Twitter) streams and offline batch CSV datasets.
+An interactive Natural Language Processing (NLP) web dashboard that evaluates public opinion, brand perception, and social sentiment from recent X (formerly Twitter) posts and offline CSV datasets.
 
 ---
 
@@ -12,7 +12,7 @@ Clean user interface featuring dynamic query toggles, keyword selection, and in-
 ![Dashboard Overview](dashboard_overview_ss.png)
 
 ### 2. Sentiment Split & Polarity Distribution
-Real-time breakdown of sentiment proportions (Positive / Neutral / Negative) alongside polarity score distribution (-1.0 to +1.0) on a 600-record dataset.
+Breakdown of sentiment proportions (Positive / Neutral / Negative) alongside polarity score distribution (-1.0 to +1.0) on a 600-record dataset.
 
 ![Sentiment Distribution](sentiment_distribution.png)
 
@@ -31,13 +31,13 @@ Term-frequency ranking isolating key drivers behind customer praise and complain
 ## 🚀 Key Features
 
 * **Dual-Ingestion Architecture:**
-  * **Live X Streaming:** Ingests live English tweets via Tweepy and the X API v2 using direct in-app Bearer Token authentication or local environment variables.
+  * **Live X Search:** Fetches recent English tweets (retweets excluded) via Tweepy and the X API v2 recent-search endpoint, using direct in-app Bearer Token authentication or local environment variables.
   * **Offline Batch Ingestion:** Analyzes local CSV datasets with automated UTF-8 BOM (`\ufeff`) stripping and flexible column mapping (`text` or `tweet`).
 * **Text Preprocessing & Sanitization Pipeline:** 
-  * Regex-driven cleaning engine removing URLs, mentions (`@user`), hashtags, retweet tags, and non-ASCII noise.
+  * Regex-driven cleaning engine removing URLs, mentions (`@user`), retweet tags, and special or non-ASCII characters. The `#` is stripped from hashtags but the word is kept, since it often carries the sentiment.
 * **Lexicon-Based Sentiment Engine:**
   * Uses TextBlob to calculate semantic polarity scores.
-  * Implements an adjustable neutral-band threshold (`[-0.05, +0.05]`) to prevent slight fluctuations from distorting sentiment metrics.
+  * Applies a neutral-band threshold (`[-0.05, +0.05]`, set by `NEUTRAL_BAND` in `sentiment_core.py`) to prevent slight fluctuations from distorting sentiment metrics.
 * **Interactive Data Visualizations:**
   * Dynamic Plotly donut charts for macro sentiment proportions.
   * Polarity distribution histograms capturing score densities.
@@ -68,7 +68,7 @@ sentiment-lens/
 ├── requirements.txt            # Python dependencies
 ├── sample_tweets.csv           # Lightweight initial test dataset
 ├── tweets_sentiment_dataset.CSV # 600-record comprehensive test dataset
-├── dashboard_overview.png      # UI landing & token setup screenshot
+├── dashboard_overview_ss.png   # UI landing & token setup screenshot
 ├── sentiment_distribution.png  # Donut & histogram visualization screenshot
 ├── strongest_tweets.png        # Polarized tweets screenshot
 ├── keyword_frequency.png       # Keyword frequency & export screenshot
@@ -80,7 +80,7 @@ sentiment-lens/
 
 ### 1. Clone Repository
 ```bash
-git clone [https://github.com/Vineet0001/sentiment-lens.git](https://github.com/Vineet0001/sentiment-lens.git)
+git clone https://github.com/Vineet0001/sentiment-lens.git
 cd sentiment-lens
 ```
 
