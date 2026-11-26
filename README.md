@@ -1,5 +1,7 @@
 # Sentiment Lens 📊
 
+### Twitter (X) Sentiment Analysis Dashboard
+
 An interactive Natural Language Processing (NLP) web dashboard that evaluates public opinion, brand perception, and social sentiment from recent X (formerly Twitter) posts and offline CSV datasets.
 
 ---
